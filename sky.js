@@ -6,7 +6,7 @@ const Sky = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lite = matchMedia('(max-width: 720px)').matches;
   let W = 0, H = 0, dpr = 1, N = lite ? 700 : 1600;
-  let pts = [], targetAlpha = .9, alpha = 0, paused = false, stopped = false, hidden = false, running = false, lastW = 0, lastH = 0, current = 'MG', anchorX = .77, anchorY = .46;
+  let pts = [], targetAlpha = .9, alpha = 0, paused = false, stopped = false, hidden = false, running = false, lastW = 0, lastH = 0, current = 'MG', anchorX = .7, anchorY = .46;
   const mouse = { x: -9999, y: -9999 };
   const BG = '#050505';
 
@@ -39,7 +39,12 @@ const Sky = (() => {
     o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
     o.font = `800 ${size}px Geist, system-ui, sans-serif`;
     const ax = lite ? .5 : anchorX, ay = lite ? .3 : anchorY;
-    o.fillText(text, W * ax, H * ay);
+    // garder la forme dans la colonne du site (max 1280 px, même marge que le texte)
+    const pad = Math.min(72, Math.max(20, W * .05));
+    const right = (W - Math.min(W, 1280)) / 2 + Math.min(W, 1280) - pad;
+    const half = o.measureText(text).width / 2;
+    const x = lite ? W * ax : Math.min(W * ax, right - half);
+    o.fillText(text, x, H * ay);
     const data = o.getImageData(0, 0, W, H).data;
     const step = Math.max(3, Math.round(size / 58));
     const out = [];
