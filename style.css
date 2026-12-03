@@ -57,7 +57,9 @@ main, footer, .nav { position: relative; z-index: 1; }
 .brand svg circle { fill: var(--accent); }
 .brand svg path { fill: none; stroke: var(--bg); stroke-width: 2.6; stroke-linejoin: round; }
 .links { display: flex; gap: 22px; font-size: 15px; color: var(--muted); }
+.links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
 .links a:hover { color: var(--fg); }
+.brand { min-height: 40px; }
 .pill {
   display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
   background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 600; white-space: nowrap;
@@ -209,6 +211,7 @@ footer { overflow: hidden; border-top: 1px solid var(--line); background: var(--
 .giant {
   font-family: var(--sans); font-weight: 800; font-size: 14.6vw; letter-spacing: -.06em; line-height: .8;
   white-space: nowrap; padding: 6vw 0 1vw; color: var(--fg); text-align: center;
+  pointer-events: none; user-select: none;
 }
 .foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--pad) 68px; color: var(--muted); font-size: 12px; }
 @media (max-width: 600px) { .foot { flex-direction: column; } }
@@ -224,6 +227,8 @@ footer { overflow: hidden; border-top: 1px solid var(--line); background: var(--
 .legal a:not(.btn) { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .legal .facts dd { text-transform: none; font-family: var(--sans); font-size: 15px; letter-spacing: 0; }
 .legal-page footer { border-top: 1px solid var(--line); }
+.foot { position: relative; z-index: 2; align-items: center; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin: 0 -10px; border-radius: 8px; }
 .foot a:hover { color: var(--fg); }
 
 /* focus clavier, lien d'évitement, bouton pause */

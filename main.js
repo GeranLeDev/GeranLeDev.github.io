@@ -108,8 +108,9 @@
   // fond : une forme par section
   const sky = (trigger, shape, a, start = 'top 55%') => ScrollTrigger.create({
     trigger, start, end: 'bottom 55%',
-    onEnter: () => { Sky.shape(shape); Sky.alpha(a); },
-    onEnterBack: () => { Sky.shape(shape); Sky.alpha(a); },
+    // sur mobile le texte passe par-dessus le fond : on l'atténue
+    onEnter: () => { Sky.shape(shape); Sky.alpha(lite ? a * .4 : a); },
+    onEnterBack: () => { Sky.shape(shape); Sky.alpha(lite ? a * .4 : a); },
   });
   sky('.hero', 'MG', .9);
   sky('#idea', null, .45);
