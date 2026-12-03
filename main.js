@@ -42,14 +42,28 @@
   }));
 
   // bouton pause du fond animé
-  const toggle = $('.sky-toggle');
-  if (typeof Sky !== 'undefined' && !reduce) toggle.addEventListener('click', () => {
-    const off = toggle.getAttribute('aria-pressed') !== 'true';
+  const toggles = $$('.sky-toggle');
+  if (typeof Sky !== 'undefined' && !reduce) toggles.forEach(t => t.addEventListener('click', () => {
+    const off = t.getAttribute('aria-pressed') !== 'true';
     Sky.stop(off);
-    toggle.setAttribute('aria-pressed', off);
-    toggle.textContent = off ? 'Relancer animation' : 'Pause animation';
-  });
-  else toggle.hidden = true;
+    toggles.forEach(b => { b.setAttribute('aria-pressed', off); b.textContent = off ? 'Relancer animation' : 'Pause animation'; });
+  }));
+  else toggles.forEach(t => { t.hidden = true; });
+
+  // menu mobile
+  const menuBtn = $('.menu-btn'), menu = $('#mobile-menu');
+  document.documentElement.classList.add('has-menu');
+  const setMenu = open => {
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    $('.nav').classList.toggle('menu-open', open);
+    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('open')); window.__lenis?.stop(); menu.querySelector('a').focus(); }
+    else { menu.classList.remove('open'); window.__lenis?.start(); setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true; }, 350); }
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  matchMedia('(min-width: 721px)').addEventListener('change', e => { if (e.matches && !menu.hidden) setMenu(false); });
 
   // sans GSAP (CDN en panne) ou mouvement réduit : tout afficher tel quel
   if (reduce || !window.gsap || !window.ScrollTrigger) { document.documentElement.classList.remove('js'); return; }
@@ -57,6 +71,7 @@
 
   // défilement fluide (optionnel : la page marche sans Lenis)
   const lenis = window.Lenis ? new Lenis({ lerp: .09, smoothWheel: true }) : null;
+  window.__lenis = lenis;
   if (lenis) {
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));

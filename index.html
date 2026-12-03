@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -34,7 +34,22 @@
       <a href="#projets">Projets</a>
     </nav>
     <a href="#contact" class="pill"><i class="dot"></i>Freelance · janv. 2027</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
   </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Menu principal">
+      <a href="#apropos"><small class="mono">01</small>À propos</a>
+      <a href="#services"><small class="mono">02</small>Services</a>
+      <a href="#parcours"><small class="mono">03</small>Parcours</a>
+      <a href="#projets"><small class="mono">04</small>Projets</a>
+      <a href="#contact"><small class="mono">05</small>Contact</a>
+    </nav>
+    <p class="mono"><i class="dot"></i>Freelance dès janvier 2027 · Rennes</p>
+    <button class="sky-toggle in-menu mono" type="button" aria-pressed="false">Pause animation</button>
+  </div>
 
   <main id="top">
     <span id="main" tabindex="-1"></span>
@@ -218,7 +233,7 @@
     </section>
   </main>
 
-  <button class="sky-toggle mono" type="button" aria-pressed="false">Pause animation</button>
+  <button class="sky-toggle floating mono" type="button" aria-pressed="false">Pause animation</button>
 
   <footer>
     <div class="giant" aria-hidden="true">MATIS GERAN</div>
@@ -229,6 +244,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
   <script defer src="sky.js?v=2"></script>
-  <script defer src="main.js?v=4"></script>
+  <script defer src="main.js?v=6"></script>
 </body>
 </html>
