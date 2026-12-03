@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Matis Geran — Software Engineer</title>
   <meta name="description" content="Matis Geran, software engineer à Rennes. Java / Spring Boot, Vue.js, full stack. Disponible en freelance à partir de janvier 2027.">
@@ -14,14 +15,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
+  <a class="skip" href="#main">Aller au contenu</a>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="cursor" aria-hidden="true"></div>
 
   <header class="nav">
-    <a href="#top" class="brand" aria-label="Retour en haut">
+    <a href="#top" class="brand" aria-label="Matis Geran, retour en haut">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><circle cx="23" cy="9" r="3"/><path d="M7 24V9l5 8 5-8v15"/></svg>
       <span>Matis Geran</span>
     </a>
@@ -34,6 +36,7 @@
   </header>
 
   <main id="top">
+    <span id="main" tabindex="-1"></span>
     <!-- HERO -->
     <section class="hero">
       <div class="wrap">
@@ -50,7 +53,7 @@
         </div>
       </div>
       <div class="stats">
-        <div><b class="dot-font">3+</b><span>ans en entreprise</span></div>
+        <div><b class="dot-font">2,5</b><span>ans en entreprise</span></div>
         <div><b class="dot-font">4</b><span>entreprises</span></div>
         <div><b class="dot-font">24h</b><span>mes hackathons préférés</span></div>
       </div>
@@ -63,9 +66,10 @@
     </section>
 
     <!-- MARQUEE -->
-    <div class="marquee" aria-label="Technologies">
+    <div class="marquee" role="region" aria-label="Technologies">
       <div class="track mono">
         <span>Java</span><span>Spring Boot 3</span><span>Vue.js</span><span>TypeScript</span><span>PHP 8</span><span>Laravel</span><span>React Native · Expo</span><span>Python</span><span>PyTorch</span><span>Docker</span><span>Jenkins</span><span>ArgoCD</span><span>MySQL</span><span>JUnit 5</span>
+        <span aria-hidden="true">Java</span><span aria-hidden="true">Spring Boot 3</span><span aria-hidden="true">Vue.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">PHP 8</span><span aria-hidden="true">Laravel</span><span aria-hidden="true">React Native · Expo</span><span aria-hidden="true">Python</span><span aria-hidden="true">PyTorch</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Jenkins</span><span aria-hidden="true">ArgoCD</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">JUnit 5</span>
       </div>
     </div>
 
@@ -185,15 +189,17 @@
     </section>
   </main>
 
+  <button class="sky-toggle mono" type="button" aria-pressed="false">Pause animation</button>
+
   <footer>
     <div class="giant" aria-hidden="true">MATIS GERAN</div>
     <div class="foot mono"><span>© 2026 Matis Geran</span><span>Rennes, Bretagne</span><a href="#top">Haut de page ↑</a></div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script src="sky.js"></script>
-  <script src="main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script defer src="sky.js?v=2"></script>
+  <script defer src="main.js?v=2"></script>
 </body>
 </html>

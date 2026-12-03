@@ -6,12 +6,15 @@ const Sky = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lite = matchMedia('(max-width: 720px)').matches;
   let W = 0, H = 0, dpr = 1, N = lite ? 700 : 1600;
-  let pts = [], targetAlpha = .9, alpha = 0, paused = false, current = 'MG', anchorX = .77, anchorY = .46;
+  let pts = [], targetAlpha = .9, alpha = 0, paused = false, stopped = false, hidden = false, running = false, lastW = 0, lastH = 0, current = 'MG', anchorX = .77, anchorY = .46;
   const mouse = { x: -9999, y: -9999 };
   const BG = '#050505';
 
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    // ignorer les petits changements de hauteur (barre d'adresse mobile)
+    if (pts.length && innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;
+    lastW = innerWidth; lastH = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -61,9 +64,12 @@ const Sky = (() => {
   // petit champ de flux pseudo-aléatoire, sans bibliothèque
   const flow = (x, y, t) => Math.sin(x * .0042 + t * .00021) * 1.3 + Math.cos(y * .0051 - t * .00017) * 1.1;
 
+  const idle = () => paused || stopped || hidden;
+  function wake() { if (!running && !idle()) { running = true; requestAnimationFrame(frame); } }
+
   function frame(t) {
+    if (idle()) { running = false; return; }
     requestAnimationFrame(frame);
-    if (paused) return;
     alpha += (targetAlpha - alpha) * .05;
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
     ctx.globalAlpha = alpha;
@@ -92,18 +98,20 @@ const Sky = (() => {
   addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
   addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  document.addEventListener('visibilitychange', () => { hidden = document.hidden; wake(); });
 
   // attendre la police pour que le texte échantillonné ait la bonne forme
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     resize();
-    if (reduce) { targetAlpha = .5; alpha = .5; frame(0); paused = true; return; }
-    requestAnimationFrame(frame);
+    if (reduce) { targetAlpha = .5; alpha = .5; running = true; frame(0); running = false; paused = true; return; }
+    wake();
   });
 
   return {
     shape: s => shape(s),
     alpha: a => { targetAlpha = a; },
-    pause: v => { if (!reduce) paused = v; },
+    pause: v => { if (!reduce) { paused = v; wake(); } },
+    stop: v => { stopped = v; wake(); },
     anchor: (x, y) => { anchorX = x; anchorY = y; shape(current, true); },
   };
 })();

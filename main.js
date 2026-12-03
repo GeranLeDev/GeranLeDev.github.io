@@ -25,7 +25,8 @@
   const cur = $('.cursor');
   if (matchMedia('(hover: hover)').matches) {
     let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.classList.add('on'); }, { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.remove('on'));
     (function loop() { cx += (x - cx) * .22; cy += (y - cy) * .22; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
     $$('a, .card, .proj').forEach(el => {
       el.addEventListener('pointerenter', () => cur.classList.add('big'));
@@ -40,27 +41,43 @@
     c.style.setProperty('--my', `${e.clientY - r.top}px`);
   }));
 
-  if (reduce || !window.gsap) { $$('.reveal').forEach(el => el.classList.add('in')); return; }
+  // bouton pause du fond animé
+  const toggle = $('.sky-toggle');
+  if (typeof Sky !== 'undefined' && !reduce) toggle.addEventListener('click', () => {
+    const off = toggle.getAttribute('aria-pressed') !== 'true';
+    Sky.stop(off);
+    toggle.setAttribute('aria-pressed', off);
+    toggle.textContent = off ? 'Relancer animation' : 'Pause animation';
+  });
+  else toggle.hidden = true;
+
+  // sans GSAP (CDN en panne) ou mouvement réduit : tout afficher tel quel
+  if (reduce || !window.gsap || !window.ScrollTrigger) { document.documentElement.classList.remove('js'); return; }
   gsap.registerPlugin(ScrollTrigger);
 
-  // défilement fluide
-  const lenis = new Lenis({ lerp: .09, smoothWheel: true });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(t => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href');
-    const target = id === '#top' ? 0 : $(id);
-    if (target === null) return;
-    e.preventDefault(); lenis.scrollTo(target, { offset: id === '#top' ? 0 : -20, duration: 1.4 });
-  }));
+  // défilement fluide (optionnel : la page marche sans Lenis)
+  const lenis = window.Lenis ? new Lenis({ lerp: .09, smoothWheel: true }) : null;
+  if (lenis) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const el = id === '#top' ? $('#main') : $(id);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(id === '#top' ? 0 : el, { offset: id === '#top' ? 0 : -20, duration: 1.4 });
+      // déplacer aussi le focus clavier vers la section
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+    }));
+  }
 
   // nav qui se cache quand on descend
   let last = 0;
-  lenis.on('scroll', ({ scroll }) => {
-    $('.nav').classList.toggle('hide', scroll > last && scroll > 200);
-    last = scroll;
-  });
+  const onScroll = y => { $('.nav').classList.toggle('hide', y > last && y > 200); last = y; };
+  if (lenis) lenis.on('scroll', ({ scroll }) => onScroll(scroll));
+  else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
 
   // intro
   const tl = gsap.timeline({ delay: .15 });
