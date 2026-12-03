@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -28,6 +28,7 @@
       <span>Matis Geran</span>
     </a>
     <nav class="links">
+      <a href="#apropos">À propos</a>
       <a href="#services">Services</a>
       <a href="#parcours">Parcours</a>
       <a href="#projets">Projets</a>
@@ -73,10 +74,38 @@
       </div>
     </div>
 
+    <!-- À PROPOS -->
+    <section id="apropos" class="about">
+      <div class="wrap">
+        <p class="kicker mono">01 — À propos</p>
+        <div class="about-grid">
+          <figure class="portrait reveal">
+            <picture>
+              <source srcset="assets/matis.webp" type="image/webp">
+              <img src="assets/matis.jpg" width="440" height="550" alt="Portrait de Matis Geran" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="mono">Matis Geran · Rennes</figcaption>
+          </figure>
+          <div class="about-text">
+            <h2 class="display"><span class="line"><span>Bonjour, moi</span></span><span class="line"><span>c'est <em>Matis.</em></span></span></h2>
+            <p class="reveal">Je suis développeur full stack à Rennes. Après un BTS SIO option développement (SLAM), j'ai rejoint <strong>Epitech Rennes</strong>, où je termine un Master of Science en architecture des systèmes d'information, en alternance.</p>
+            <p class="reveal">En entreprise, je travaille surtout en <strong>Java / Spring Boot</strong> et <strong>Vue.js</strong> : un CRM chez Onepoint, la modernisation d'applications PHP chez Eureden, et aujourd'hui l'alternance chez OVHcloud.</p>
+            <p class="reveal">Le week-end, je fais des hackathons : meilleur score parmi plus de 100 équipes au hackathon Datalab organisé par l'Élysée, 3e au QEC Decoder et 4e sur 44 à l'European AI Championship.</p>
+            <p class="reveal">En dehors du code : piano, échecs, photographie numérique, et quatre ans de basket en club.</p>
+            <dl class="facts mono reveal">
+              <div><dt>Langues</dt><dd>Français · Anglais C1 · Allemand A2</dd></div>
+              <div><dt>Certifications</dt><dd>SecNumacadémie (ANSSI) · Cisco Cyber Threat Management</dd></div>
+              <div><dt>Disponibilité</dt><dd>Freelance dès janvier 2027</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SERVICES -->
     <section id="services" class="services">
       <div class="wrap">
-        <p class="kicker mono">01 — Services</p>
+        <p class="kicker mono">02 — Services</p>
         <h2 class="display"><span class="line"><span>Ce que je fais</span></span><span class="line"><span>pour <em>vous.</em></span></span></h2>
         <div class="cards">
           <article class="card">
@@ -110,7 +139,7 @@
     <!-- PARCOURS -->
     <section id="parcours" class="how">
       <div class="wrap">
-        <p class="kicker mono">02 — Parcours</p>
+        <p class="kicker mono">03 — Parcours</p>
         <h2 class="display"><span class="line"><span>Là où j'ai</span></span><span class="line"><span><em>appris.</em></span></span></h2>
         <div class="steps" id="steps">
           <div class="rail"><i id="rail"></i></div>
@@ -137,7 +166,7 @@
           <div class="step">
             <span class="when mono">Formation</span>
             <h3>Epitech <small>École de l'innovation et de l'expertise informatique</small></h3>
-            <p>Pédagogie par projets, en alternance.</p>
+            <p>Master of Science, architecte de systèmes d'information (2024–2027), en alternance. Avant : BTS SIO option SLAM, cybersécurité (2022–2024).</p>
           </div>
         </div>
       </div>
@@ -146,7 +175,7 @@
     <!-- PROJETS -->
     <section id="projets" class="projects">
       <div class="wrap">
-        <p class="kicker mono">03 — Projets &amp; hackathons</p>
+        <p class="kicker mono">04 — Projets &amp; hackathons</p>
         <h2 class="display"><span class="line"><span>Ce que je fais</span></span><span class="line"><span>le <em>week-end.</em></span></span></h2>
         <div class="grid">
           <article class="proj reveal">
@@ -176,7 +205,7 @@
     <!-- CONTACT -->
     <section id="contact" class="contact">
       <div class="wrap">
-        <p class="kicker mono">04 — Contact</p>
+        <p class="kicker mono">05 — Contact</p>
         <h2 class="display"><span class="line"><span>Un projet ?</span></span><span class="line"><span><mark class="hl">Parlons-en.</mark></span></span></h2>
         <p class="lede reveal">Disponible en freelance à partir de <strong>janvier 2027</strong>. Rennes, sur site, en hybride ou à distance.</p>
         <div class="ctas reveal">
@@ -200,6 +229,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
   <script defer src="sky.js?v=2"></script>
-  <script defer src="main.js?v=2"></script>
+  <script defer src="main.js?v=3"></script>
 </body>
 </html>

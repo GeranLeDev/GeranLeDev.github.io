@@ -113,6 +113,7 @@
   });
   sky('.hero', 'MG', .9);
   sky('#idea', null, .45);
+  sky('#apropos', null, .35);
   sky('#services', '</>', .55);
   sky('#projets', null, .4);
   sky('#contact', '@', .8);
