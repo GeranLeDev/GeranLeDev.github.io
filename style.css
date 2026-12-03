@@ -210,14 +210,27 @@ footer { overflow: hidden; border-top: 1px solid var(--line); background: var(--
   font-family: var(--sans); font-weight: 800; font-size: 14.6vw; letter-spacing: -.06em; line-height: .8;
   white-space: nowrap; padding: 6vw 0 1vw; color: var(--fg); text-align: center;
 }
-.foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--pad) 28px; color: var(--muted); font-size: 12px; }
+.foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--pad) 68px; color: var(--muted); font-size: 12px; }
 @media (max-width: 600px) { .foot { flex-direction: column; } }
+
+/* page mentions légales */
+.legal { padding-top: 140px; padding-bottom: 100px; max-width: 980px; }
+.legal .display { font-size: clamp(44px, 7vw, 104px); }
+.legal .updated { color: var(--muted); margin: 20px 0 64px; font-size: 11px; }
+.legal section { margin-bottom: 64px; }
+.legal h2 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -.02em; margin-bottom: 22px; }
+.legal p, .legal li { color: #c9c6be; max-width: 70ch; margin-bottom: 14px; }
+.legal ul { padding-left: 20px; margin: 0 0 14px; }
+.legal a:not(.btn) { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.legal .facts dd { text-transform: none; font-family: var(--sans); font-size: 15px; letter-spacing: 0; }
+.legal-page footer { border-top: 1px solid var(--line); }
+.foot a:hover { color: var(--fg); }
 
 /* focus clavier, lien d'évitement, bouton pause */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .skip { position: fixed; left: 16px; top: -60px; z-index: 200; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; }
 .skip:focus { top: 16px; }
-#main { position: absolute; top: 0; }
+span#main { position: absolute; top: 0; }
 .sky-toggle {
   position: fixed; left: 16px; bottom: 16px; z-index: 40; font-size: 11px; color: var(--muted); cursor: pointer;
   padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(10px);
