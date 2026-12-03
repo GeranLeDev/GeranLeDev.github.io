@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Matis Geran — Software Engineer</title>
+  <meta name="description" content="Matis Geran, software engineer à Rennes. Java / Spring Boot, Vue.js, full stack. Disponible en freelance à partir de janvier 2027.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="Matis Geran — Software Engineer">
+  <meta property="og:description" content="Java / Spring Boot, Vue.js, full stack. Freelance à partir de janvier 2027.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23ff5a1f'/%3E%3Cpath d='M7 24V9l5 8 5-8v15' fill='none' stroke='%23f2f0ea' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="brand" aria-label="Retour en haut">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><circle cx="23" cy="9" r="3"/><path d="M7 24V9l5 8 5-8v15"/></svg>
+      <span>Matis Geran</span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#projets">Projets</a>
+    </nav>
+    <a href="#contact" class="pill"><i class="dot"></i>Freelance · janv. 2027</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker mono">Software Engineer — Rennes, France</p>
+        <h1 class="display" aria-label="Je code des logiciels qui tiennent la route.">
+          <span class="line"><span>Je code des logiciels</span></span>
+          <span class="line"><span>qui <em>tiennent</em> la route.</span></span>
+        </h1>
+        <p class="lede">Java &amp; Spring Boot côté serveur, Vue.js côté écran, des tests et une CI qui déploie toute seule. Aujourd'hui en alternance chez <strong>OVHcloud</strong>, freelance à partir de <strong>janvier 2027</strong>.</p>
+        <div class="ctas">
+          <a href="#contact" class="btn primary">Me proposer un projet
+            <svg class="arr" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a href="#parcours" class="btn ghost">Voir mon parcours</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b class="dot-font">3+</b><span>ans en entreprise</span></div>
+        <div><b class="dot-font">4</b><span>entreprises</span></div>
+        <div><b class="dot-font">24h</b><span>mes hackathons préférés</span></div>
+      </div>
+      <div class="scroll-hint mono" aria-hidden="true">scroll <span></span></div>
+    </section>
+
+    <!-- MANIFESTE (épinglé) -->
+    <section id="idea" class="idea">
+      <p class="manifest" id="manifest">Je fais du back-end solide en Java et Spring, des interfaces propres en Vue.js, et je ne livre rien sans tests. Mon objectif&nbsp;: du code que la personne d'après a <em>envie</em> de lire.</p>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Technologies">
+      <div class="track mono">
+        <span>Java</span><span>Spring Boot 3</span><span>Vue.js</span><span>TypeScript</span><span>PHP 8</span><span>Laravel</span><span>React Native · Expo</span><span>Python</span><span>PyTorch</span><span>Docker</span><span>Jenkins</span><span>ArgoCD</span><span>MySQL</span><span>JUnit 5</span>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+      <div class="wrap">
+        <p class="kicker mono">01 — Services</p>
+        <h2 class="display"><span class="line"><span>Ce que je fais</span></span><span class="line"><span>pour <em>vous.</em></span></span></h2>
+        <div class="cards">
+          <article class="card">
+            <span class="num mono">/01</span>
+            <h3>Applications web full stack</h3>
+            <p>De la base de données à l'interface : API, écrans, authentification, déploiement. Une application qui marche du premier jour à la mise en prod.</p>
+            <ul class="tags mono"><li>Spring Boot</li><li>Vue.js</li><li>Laravel</li></ul>
+          </article>
+          <article class="card">
+            <span class="num mono">/02</span>
+            <h3>Back-end Java &amp; Spring</h3>
+            <p>Services robustes, testés avec JUnit 5 et Mockito, revus en code review et livrés par une chaîne CI/CD.</p>
+            <ul class="tags mono"><li>Java</li><li>JUnit 5</li><li>Jenkins · ArgoCD</li></ul>
+          </article>
+          <article class="card">
+            <span class="num mono">/03</span>
+            <h3>Moderniser l'existant</h3>
+            <p>Migrer une vieille application sans tout casser : PHP 5 vers PHP 8, jQuery vers Vue.js, avec la sécurité et la documentation en plus.</p>
+            <ul class="tags mono"><li>PHP 8</li><li>Vue.js</li><li>Docs</li></ul>
+          </article>
+          <article class="card">
+            <span class="num mono">/04</span>
+            <h3>IA &amp; algorithmes</h3>
+            <p>Prototypes en machine learning et optimisation, rodés en compétition : sécurité des modèles, décodeurs quantiques, Kaggle.</p>
+            <ul class="tags mono"><li>Python</li><li>PyTorch</li><li>numba</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours" class="how">
+      <div class="wrap">
+        <p class="kicker mono">02 — Parcours</p>
+        <h2 class="display"><span class="line"><span>Là où j'ai</span></span><span class="line"><span><em>appris.</em></span></span></h2>
+        <div class="steps" id="steps">
+          <div class="rail"><i id="rail"></i></div>
+          <div class="step">
+            <span class="when mono">avr. 2026 — aujourd'hui</span>
+            <h3>OVHcloud <small>Software Engineer · alternance</small></h3>
+            <p>Rennes, en hybride.</p>
+          </div>
+          <div class="step">
+            <span class="when mono">déc. 2024 — avr. 2026</span>
+            <h3>Onepoint <small>Software Engineer · alternance</small></h3>
+            <p>Java / Spring Boot 3, tests unitaires et d'intégration (JUnit 5, Mockito), front Vue.js pour des applications internes, déploiement via Jenkins, ArgoCD et Bitbucket, méthode agile (sprints, Jira, code reviews).</p>
+          </div>
+          <div class="step">
+            <span class="when mono">déc. 2023 — févr. 2024</span>
+            <h3>Eureden <small>Développeur full stack · stage</small></h3>
+            <p>Migration et sécurisation d'applications PHP 5.3 / JS vers PHP 8.2 et Vue.js à la DSI, refonte d'un site web, cahier des charges et documentation.</p>
+          </div>
+          <div class="step">
+            <span class="when mono">mai — juil. 2023</span>
+            <h3>Aetia WebMarketing <small>Développeur full stack</small></h3>
+            <p>Structure MVC en Laravel, interfaces dynamiques, base MySQL sous Docker, API de réservation (films, salles, séances).</p>
+          </div>
+          <div class="step">
+            <span class="when mono">Formation</span>
+            <h3>Epitech <small>École de l'innovation et de l'expertise informatique</small></h3>
+            <p>Pédagogie par projets, en alternance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets" class="projects">
+      <div class="wrap">
+        <p class="kicker mono">03 — Projets &amp; hackathons</p>
+        <h2 class="display"><span class="line"><span>Ce que je fais</span></span><span class="line"><span>le <em>week-end.</em></span></span></h2>
+        <div class="grid">
+          <article class="proj reveal">
+            <div class="meta mono"><span>Kaggle · nov. 2026</span><span class="badge">3e place</span></div>
+            <h3>QEC Decoder Hackathon</h3>
+            <p>Un décodeur de correction d'erreurs quantiques écrit de zéro, sans bibliothèque de décodage : recherche en faisceau du maximum de vraisemblance, en numpy et numba.</p>
+          </article>
+          <article class="proj reveal">
+            <div class="meta mono"><span>Paris · 21–22 nov. 2026</span><span class="badge">4e sur 44</span></div>
+            <h3>European AI Championship</h3>
+            <p>Hackathon CISPA sur la sécurité des modèles d'IA : localiser des watermarks dans des images, reconnaître quel LLM se cache derrière une API, faire « oublier » des données à un modèle.</p>
+          </article>
+          <article class="proj reveal">
+            <div class="meta mono"><span>Kaggle · en cours</span><span class="badge">Optimisation</span></div>
+            <h3>Santa 2026</h3>
+            <p>Écrire le programme le plus court possible pour 1 000 puzzles arithmétiques. Recherche, heuristiques et beaucoup de calcul.</p>
+          </article>
+          <article class="proj reveal">
+            <div class="meta mono"><span>Side project</span><span class="badge">Mobile</span></div>
+            <h3>Diligence</h3>
+            <p>Une application mobile d'habitudes et de tâches en React Native / Expo, testée de bout en bout avec Maestro sur simulateur.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p class="kicker mono">04 — Contact</p>
+        <h2 class="display"><span class="line"><span>Un projet ?</span></span><span class="line"><span><mark class="hl">Parlons-en.</mark></span></span></h2>
+        <p class="lede reveal">Disponible en freelance à partir de <strong>janvier 2027</strong>. Rennes, sur site, en hybride ou à distance.</p>
+        <div class="ctas reveal">
+          <a class="btn primary" href="https://www.linkedin.com/in/matis-geran/" target="_blank" rel="noopener">LinkedIn
+            <svg class="arr" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="btn ghost" href="https://github.com/GeranLeDev" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="mailto:matisgeran@gmail.com">matisgeran@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="giant" aria-hidden="true">MATIS GERAN</div>
+    <div class="foot mono"><span>© 2026 Matis Geran</span><span>Rennes, Bretagne</span><a href="#top">Haut de page ↑</a></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="sky.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
